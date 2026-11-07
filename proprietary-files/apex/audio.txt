@@ -1,0 +1,12 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Audio APEX Proprietary Files - from the release specified in the main list, unless pinned
+
+# Audio - Effects
+lib64/libSamsungPostProcessConvertor.so:vendor/lib64/libSamsungPostProcessConvertor.so
+lib64/lib_SamsungRec_07010.so:vendor/lib64/lib_SamsungRec_07010.so
+lib64/lib_SoundAlive_SRC384_ver330.so:vendor/lib64/lib_SoundAlive_SRC384_ver330.so
+lib64/lib_soundaliveresampler.so:vendor/lib64/lib_soundaliveresampler.so
