@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Common Proprietary Files - from A256BXXSEEZH9, unless pinned
+# Common Proprietary Files - from A266MUBSEDZL2, unless pinned
 
 # Audio - Configuration
 vendor/etc/audio_board_info.xml
@@ -16,12 +16,6 @@ vendor/lib64/libprofileparamstorage.so
 vendor/lib64/libsecaudiocoreutils.so
 vendor/lib64/libsecaudioinfo.so
 vendor/lib64/soundfx/libaudioeffectoffload.so
-
-# Audio - Effects - from a54x - A546BXXUJFZE9
-vendor/lib64/libSamsungPostProcessConvertor.so|2c1a5325c85a15e3c27d6b985ae37dc809d01a13
-vendor/lib64/lib_SamsungRec_07010.so|48fb941f1ab8f1ec4c7e19ab39449555e2a6d902
-vendor/lib64/lib_SoundAlive_SRC384_ver330.so|b5c51bc10e235e0b1ab460c5c5ea7e216f1b66c7
-vendor/lib64/lib_soundaliveresampler.so|05aa14149b410204d40f755394081b388eff072b
 
 # Audio - Effects - Dolby - Configuration
 vendor/etc/dolby/dax-default.xml
@@ -67,33 +61,36 @@ vendor/etc/dqe/calib_data_eyetemp.xml
 vendor/etc/dqe/calib_data_rgbgain.xml
 vendor/etc/dqe/calib_data_skincolor.xml
 vendor/etc/dqe/calib_data_whitepoint.xml
+vendor/etc/dqe/hdrHwDPU.xml
+vendor/etc/dqe/hdrModuleSpecifiers.xml
+vendor/etc/dqe/wcgLut.xml
 
 # Display - HDR
-vendor/lib64/libdpuhdr10p_8825.so
-vendor/lib64/libhdr10p_meta_plugin_default.so
-vendor/lib64/libhdr_plugin_exynos8825.so
+vendor/lib64/libhdr_plugin.so:vendor/lib64/libhdr_plugin.s5e8825.so;FIX_SONAME
 
-# DRM - Widevine - from a55x - A556BXXSGDZG2
-vendor/apex/com.google.android.widevine.nonupdatable.apex|e1760a5b5063cc4cec93721b518022ed8ad87511
+# DRM - Widevine
+vendor/apex/com.google.android.widevine.nonupdatable.apex
 
 # GNSS
 vendor/bin/hw/gpsd
+vendor/bin/hw/vendor.samsung.hardware.gnss-service
 vendor/etc/gnss/ca.pem
 vendor/etc/gnss/gps.cfg
 vendor/etc/init/init.gps.rc
-vendor/lib64/hw/android.hardware.gnss@2.1-impl.so;FIX_SONAME
+vendor/etc/init/vendor.samsung.hardware.gnss-service.rc
 vendor/lib64/libwrappergps.so
+vendor/lib64/vendor.samsung.hardware.gnss-V4-ndk.so
 
-# Graphics - from a54x - A546BXXUJFZE9
-vendor/lib64/egl/libGLES_mali.so;SYMLINK=vendor/lib64/libOpenCL.so,vendor/lib64/libOpenCL.so.1,vendor/lib64/libOpenCL.so.1.1|668906da1c05740cbedf3cf4476ee550ace4c955
-vendor/lib64/hw/vulkan.mali.so|8d5c6634ec83b9d1940eb8327e2d84a2c3c6da56
+# Graphics
+vendor/lib64/egl/libGLES_mali.so;SYMLINK=vendor/lib64/libOpenCL.so,vendor/lib64/libOpenCL.so.1,vendor/lib64/libOpenCL.so.1.1
+vendor/lib64/hw/vulkan.mali.so
 
 # Miscellaneous
 vendor/lib64/libfloatingfeature.so
 vendor/lib64/libsecnativefeature.so
 
-# RIL - from a55x - A556BXXSHDZH6
-vendor/lib64/libsecril-client.so|08be69e0a57e034f6b0b653aaff201509d7dfc5b
+# RIL
+vendor/lib64/libsecril-client.so
 
 # RIL - Init
 vendor/etc/init/init.baseband.rc
@@ -105,7 +102,7 @@ vendor/lib64/libskeymint_cli.so
 # Security - TEEGRIS
 vendor/bin/tzdaemon
 vendor/bin/tzts_daemon
-vendor/etc/init/teegris_v4.rc
+vendor/etc/init/teegris.rc
 vendor/lib64/libteecl.so
 vendor/lib64/libuuid.so;MODULE_SUFFIX=.vendor
 
@@ -121,9 +118,9 @@ vendor/etc/init/init.sensorhub.rc
 vendor/etc/wifi/p2p_supplicant_overlay.conf
 vendor/etc/wifi/wpa_supplicant_overlay.conf
 
-# Wi-Fi - Firmware - from a53x - A536BXXSHFYI1
-vendor/firmware/wifi/mx140.bin|a2296e70ff2652ef1f02a5838a8708a60e9845f7
-vendor/firmware/wifi/mx140_t.bin|cd583f241fb0126f86b7bba05fd565801a117b47
+# Wi-Fi - Firmware
+vendor/firmware/wifi/mx140.bin
+vendor/firmware/wifi/mx140_t.bin
 
 # Wi-Fi - Init
 vendor/etc/init/wifi.rc
