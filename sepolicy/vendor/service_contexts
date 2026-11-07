@@ -4,4 +4,10 @@
 #
 
 # DRM - Widevine
-android.hardware.drm.IDrmFactory/widevine u:object_r:hal_drm_service:s0
+android.hardware.drm.IDrmFactory/widevine                  u:object_r:hal_drm_service:s0
+
+# GNSS
+vendor.samsung.hardware.gnss.ISehGnss/default              u:object_r:hal_gnss_service:s0
+
+# Neural Networks
+vendor.samsung_slsi.hardware.enn_aux_aidl.IENN_AUX/default u:object_r:hal_neuralnetworks_service:s0
