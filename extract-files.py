@@ -11,6 +11,10 @@ from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
 )
+from extract_utils.fixups_lib import (
+    lib_fixups,
+    lib_fixups_user_type,
+)
 from extract_utils.main import (
     ExtractUtils,
     ExtractUtilsModule,
@@ -32,45 +36,24 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/bin/hw/gpsd': blob_fixup()
         .patch_file('scripts/blob-patches/gpsd.py', need_tmp_dir=False)
         .replace_needed('libcrypto.so', 'libcrypto-v33.so'),
-    'vendor/etc/init/init.gps.rc': blob_fixup()
-        .regex_replace(r'\n.*:[\s\S]*', '')
-        .regex_replace('.sh', 'd /vendor/etc/gnss/gps.cfg'),
-    # RIL
-    'vendor/etc/init/init.baseband.rc': blob_fixup().regex_replace('\n.*\n.*\n.*nic\n', ''),
-    'vendor/etc/init/init.vendor.rilcommon.rc': blob_fixup().regex_replace('\n.*\n.*n}\n', ''),
-    'vendor/lib64/libsec-ril-impl.so': blob_fixup()
-        # Always emit uiccApplicationsEnablementChanged
-        # Before: [b.lt 0x00379464]
-        # After: [nop]
-        .sig_replace('1f 00 08 6b ab 01 00 54', '1f 00 08 6b 1f 20 03 d5')
-        # Before: [b.lt 0x00382144]
-        # After: [nop]
-        .sig_replace('bf 02 08 6b ab 01 00 54', 'bf 02 08 6b 1f 20 03 d5')
-        # Skip legacy UICC code
-        # Before: [b.gt 0x00382398]
-        # After: [b 0x00382398]
-        .sig_replace('1f 00 08 6b 0c 01 00 54', '1f 00 08 6b 08 00 00 14'),
-    # Security - Keymint
+    'vendor/etc/init/init.gps.rc': blob_fixup().regex_replace('.sh', 'd /vendor/etc/gnss/gps.cfg'),
     (
-        'vendor/lib64/libskeymint10device.so',
-        'vendor/lib64/libskeymint_cli.so',
-    ): blob_fixup()
-        .add_needed('android.hardware.security.rkp-V1-ndk.so')
-        .add_needed('libbase_shim.so')
-        .add_needed('libcrypto_shim.s5e8825.so')
-        .replace_needed('android.hardware.security.keymint-V1-ndk_platform.so', 'android.hardware.security.keymint-V1-ndk.so')
-        .replace_needed('android.hardware.security.secureclock-V1-ndk_platform.so', 'android.hardware.security.secureclock-V1-ndk.so')
-        .replace_needed('android.hardware.security.sharedsecret-V1-ndk_platform.so', 'android.hardware.security.sharedsecret-V1-ndk.so')
-        .replace_needed('libcrypto.so', 'libcrypto-v33.so'),
+        'vendor/etc/init/init.gps.rc',
+        'vendor/etc/init/vendor.samsung.hardware.gnss-service.rc',
+    ): blob_fixup().regex_replace(r'\n.*:[\s\S]*', ''),
+    # RIL
+    'vendor/etc/init/init.vendor.rilcommon.rc': blob_fixup().regex_replace('\n.*\n.*n}\n', ''),
     # Sensors
     (
-        'vendor/lib64/sensors.grip.so',
         'vendor/lib64/sensors.inputvirtual.so',
         'vendor/lib64/sensors.sensorhub.so',
-    ): blob_fixup()
-        .add_needed('libutils-v32.so')
-        .binary_regex_replace(b'_ZN7android6Thread3runEPKcim', b'_ZN7utils326Thread3runEPKcim')
-        .remove_needed('libhidltransport.so'),
+    ): blob_fixup().remove_needed('libhidltransport.so'),
+}  # fmt: skip
+
+lib_fixups: lib_fixups_user_type = {
+    **lib_fixups,
+    # Security - TEEGRIS
+    'libuuid': lambda lib, *_: f'{lib}.vendor'
 }  # fmt: skip
 
 module = ExtractUtilsModule(
@@ -78,15 +61,18 @@ module = ExtractUtilsModule(
     'samsung',
     namespace_imports=namespace_imports,
     blob_fixups=blob_fixups,
-    lib_fixups={
-        # Security - TEEGRIS
-        'libuuid': lambda lib, *_: f'{lib}.vendor'
-    },
+    lib_fixups=lib_fixups,
     skip_main_proprietary_file=True,
 )
 
 # Main
 module.add_proprietary_file('proprietary-files/main.txt')
+
+# Audio
+module.add_apex_proprietary_file(
+    'proprietary-files/apex/audio.txt',
+    'vendor/apex/com.android.hardware.audio.exynos.apex',
+)
 
 # GNSS
 module.proprietary_files[0].add_post_makefile_generation_fn(
