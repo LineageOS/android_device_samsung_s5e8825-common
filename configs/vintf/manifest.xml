@@ -48,14 +48,6 @@
         </interface>
     </hal>
     <hal format="aidl">
-        <name>vendor.samsung.hardware.gnss</name>
-        <version>4</version>
-        <interface>
-            <name>ISehGnss</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="aidl">
         <name>vendor.lineage.touch</name>
         <version>1</version>
         <interface>
