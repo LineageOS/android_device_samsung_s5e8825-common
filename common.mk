@@ -119,8 +119,7 @@ PRODUCT_GMS_CLIENTID_BASE := android-samsung-ss
 # Graphics
 PRODUCT_PACKAGES += \
     android.hardware.composer.hwc3-service.slsi \
-    android.hardware.graphics.allocator@4.0-service \
-    android.hardware.graphics.mapper@4.0-impl \
+    android.hardware.graphics.allocator-V2-service \
     android.hardware.memtrack-service.samsung-mali
 
 # Graphics - Linker
