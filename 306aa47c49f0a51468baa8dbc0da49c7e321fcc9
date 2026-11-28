@@ -16,6 +16,24 @@
       "message": "What do you gain with this?",
       "revId": "306aa47c49f0a51468baa8dbc0da49c7e321fcc9",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "665fd174_f40f3cf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36705
+      },
+      "writtenOn": "2026-11-28T20:11:34Z",
+      "side": 1,
+      "message": "Other than getting rid of an unnecessary interface and blob, nothing functional. I just hate having superfluous blobs like this.",
+      "parentUuid": "d08f2e46_d8764e03",
+      "revId": "306aa47c49f0a51468baa8dbc0da49c7e321fcc9",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
