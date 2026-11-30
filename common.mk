@@ -86,6 +86,9 @@ PRODUCT_PACKAGES += android.hardware.camera.provider-service.samsung
 
 $(call soong_config_set_bool,samsungCameraVars,usage_64bit,true)
 
+# Camera - Shims
+PRODUCT_PACKAGES += libvpl
+
 # Codec2
 PRODUCT_PACKAGES += samsung.hardware.media.c2-service
 
@@ -158,11 +161,6 @@ PRODUCT_PACKAGES += \
 
 # Kernel - Modules
 PRODUCT_PACKAGES += toolbox.vendor_ramdisk
-
-# Neural Networks
-PRODUCT_PACKAGES += \
-    android.hardware.neuralnetworks@1.3-service.eden-drv \
-    vendor.samsung_slsi.hardware.eden_runtime@1.0-service
 
 # Overlays
 PRODUCT_PACKAGES += \
