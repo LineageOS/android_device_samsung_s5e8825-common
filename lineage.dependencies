@@ -1,5 +1,9 @@
 [
   {
+    "type": "kernel",
+    "version": "6.12"
+  },
+  {
     "repository": "android_device_samsung_slsi_sepolicy",
     "target_path": "device/samsung_slsi/sepolicy"
   },
@@ -48,7 +52,7 @@
     "target_path": "hardware/samsung_slsi-linaro/openmax"
   },
   {
-    "repository": "android_kernel_samsung_s5e8825",
-    "target_path": "kernel/samsung/s5e8825"
+    "repository": "android_kernel_samsung_s5e8825-modules",
+    "target_path": "kernel/platform/kernel-6.12/s5e8825-modules"
   }
 ]
