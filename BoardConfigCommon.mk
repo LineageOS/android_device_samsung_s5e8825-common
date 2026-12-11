@@ -11,16 +11,24 @@ TARGET_CPU_VARIANT := cortex-a76
 
 # Kernel
 BOARD_KERNEL_IMAGE_NAME := Image
-TARGET_KERNEL_CONFIG := s5e8825_defconfig $(TARGET_DEVICE).config
-TARGET_KERNEL_SOURCE := kernel/samsung/s5e8825
+TARGET_KERNEL_PLATFORM_TARGET := $(TARGET_DEVICE)
+TARGET_KERNEL_SOURCE := s5e8825-modules
+TARGET_KERNEL_VERSION := 6.12
 
 # Kernel - Modules
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat device/samsung/$(TARGET_DEVICE)/configs/kernel/modules.load))
-BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
+BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD := $(shell cat \
+    kernel/platform/kernel-6.12/s5e8825-modules/recovery.modules \
+    kernel/platform/kernel-6.12/s5e8825-modules/recovery.modules.$(TARGET_DEVICE))
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(shell cat \
+    kernel/platform/kernel-6.12/s5e8825-modules/vendor_dlkm.modules \
+    kernel/platform/kernel-6.12/s5e8825-modules/vendor_dlkm.modules.$(TARGET_DEVICE))
+BOARD_VENDOR_RAMDISK_FRAGMENT.dlkm.KERNEL_MODULE_DIRS := top
+BOARD_VENDOR_RAMDISK_FRAGMENTS := dlkm
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(shell cat \
+    kernel/platform/kernel-6.12/s5e8825-modules/vendor_boot.modules \
+    kernel/platform/kernel-6.12/s5e8825-modules/vendor_boot.modules.$(TARGET_DEVICE))
 BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
 RECOVERY_KERNEL_MODULES := $(BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD)
-BOARD_VENDOR_RAMDISK_FRAGMENTS := dlkm
-BOARD_VENDOR_RAMDISK_FRAGMENT.dlkm.KERNEL_MODULE_DIRS := top
 
 # Partitions
 BOARD_USES_METADATA_PARTITION := true
@@ -35,7 +43,7 @@ BOARD_AVB_RECOVERY_ROLLBACK_INDEX := 0
 BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
 
 # Partitions - Dynamic
-BOARD_GROUP_BASIC_PARTITION_LIST := system system_ext vendor vendor_dlkm product
+BOARD_GROUP_BASIC_PARTITION_LIST := system system_dlkm system_ext vendor vendor_dlkm product
 BOARD_GROUP_BASIC_SIZE := 11739856896
 BOARD_SUPER_PARTITION_SIZE := 11744051200
 BOARD_SUPER_PARTITION_GROUPS := group_basic
@@ -44,10 +52,12 @@ BOARD_SUPER_PARTITION_GROUPS := group_basic
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 TARGET_COPY_OUT_PRODUCT := product
+TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
 TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 TARGET_COPY_OUT_VENDOR := vendor
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
@@ -60,11 +70,11 @@ TARGET_USERIMAGES_USE_F2FS := true
 # Partitions - Kernel
 BOARD_BOOTCONFIG := buildtime_bootconfig=enable
 BOARD_BOOT_HEADER_VERSION := 4
-BOARD_DTB_CFG := device/samsung/s5e8825-common/configs/kernel/dtb.cfg
-BOARD_DTBO_CFG := device/samsung/$(TARGET_DEVICE)/configs/kernel/dtbo.cfg
+BOARD_DTB_CFG := kernel/platform/kernel-6.12/s5e8825-modules/arch/arm64/boot/dts/exynos/dtb.cfg
+BOARD_DTBO_CFG := kernel/platform/kernel-6.12/s5e8825-modules/arch/arm64/boot/dts/samsung/$(TARGET_DEVICE)/dtbo.cfg
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_KERNEL_SEPARATED_DTBO := true
-BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
+BOARD_MKBOOTIMG_ARGS := --header_version 4
 BOARD_RAMDISK_USE_LZ4 := true
 
 # Partitions - Recovery
