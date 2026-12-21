@@ -6,7 +6,7 @@
 # Product proprietary files - from the release mentioned in common proprietary-files.txt, unless pinned
 
 # RIL - from a55x - A556BXXSHDZH6
-vendor/bin/hw/rild|e00d12047f9a3ce9eb75f38c6f43fa82564827f3
+vendor/bin/hw/rild;MODULE=rild.s5e8825|e00d12047f9a3ce9eb75f38c6f43fa82564827f3
 vendor/etc/vintf/manifest/vendor.samsung.hardware.radio_manifest_2_34.xml|8a78a095378827de038b13e0470f6b43d60cf71a
 vendor/etc/vintf/manifest/vendor.samsung.hardware.sehradio_manifest_2_34.xml|ebbe359a9b2d78cb88debe79d9183c039afb7c01
 vendor/lib64/libVendorSemDataProps.so|68dae919cb8e4a36246fe6c3548fe7faf398bfcb
