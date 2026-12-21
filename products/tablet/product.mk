@@ -4,7 +4,7 @@
 #
 
 # Inherit common Lineage stuff
-$(call inherit-product, vendor/lineage/config/common_full_tablet.mk)
+$(call inherit-product-if-exists, vendor/lineage/config/common_full_tablet.mk)
 
 # Characteristics
 PRODUCT_CHARACTERISTICS := tablet
