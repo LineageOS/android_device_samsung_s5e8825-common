@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+recovery_only(`
+allow recovery gpu_device:chr_file rw_file_perms;
+allow recovery gpu_device:dir r_dir_perms;
+allow recovery sysfs_backlight_writable:file r_file_perms;
+');
