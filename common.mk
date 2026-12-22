@@ -107,6 +107,9 @@ PRODUCT_PACKAGES += com.android.hardware.drm.clearkey
 # DRM - Widevine
 PRODUCT_PACKAGES += liboemcrypto
 
+# FastbootD
+PRODUCT_PACKAGES += fastbootd
+
 # GMS
 PRODUCT_GMS_CLIENTID_BASE := android-samsung-ss
 
