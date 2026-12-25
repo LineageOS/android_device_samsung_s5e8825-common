@@ -22,6 +22,30 @@
       },
       "revId": "26ef76869da0649b2ab966dc29ed52bc1f49c054",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ccff38_6be35c5e",
+        "filename": "hardware/hdrinterface/hdrInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 36705
+      },
+      "writtenOn": "2026-12-25T23:20:01Z",
+      "side": 1,
+      "message": "Partially done",
+      "parentUuid": "4827db51_31df1fca",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 6
+      },
+      "revId": "26ef76869da0649b2ab966dc29ed52bc1f49c054",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
