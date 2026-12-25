@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Common proprietary files - from A256BXXSEEZH9, unless pinned
+# Common Proprietary Files - from A256BXXSEEZH9, unless pinned
 
 # Audio - Configuration
 vendor/etc/audio_board_info.xml
