@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Product proprietary files - from the release mentioned in common proprietary-files.txt, unless pinned
+# Product Proprietary Files - from the release specified in the main list, unless pinned
 
 # RIL - from a55x - A556BXXSHDZH6
 vendor/bin/hw/rild;MODULE=rild.s5e8825|e00d12047f9a3ce9eb75f38c6f43fa82564827f3

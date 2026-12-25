@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Device proprietary files - from the release mentioned in the device's proprietary-files.txt
+# Device Proprietary Files - from the release specified for the device
 
 # Audio - Effects - Dolby - Dependencies
 vendor/lib64/soundfx/libswdap.so

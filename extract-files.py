@@ -82,12 +82,18 @@ module = ExtractUtilsModule(
         # Security - TEEGRIS
         'libuuid': lambda lib, *_: f'{lib}.vendor'
     },
+    skip_main_proprietary_file=True,
 )
 
+# Main
+module.add_proprietary_file('proprietary-files/main.txt')
+
+# GNSS
 module.proprietary_files[0].add_post_makefile_generation_fn(
     partial(write_product_copy_files, files=[File('vendor/firmware/gnss.bin')]),
 )
 
+# RIL
 module.add_proprietary_file(
     'products/ril/proprietary-files.txt'
 ).add_copy_files_guard('TARGET_HAS_RIL', 'true')
