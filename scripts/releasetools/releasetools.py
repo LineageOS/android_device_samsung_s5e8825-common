@@ -22,14 +22,14 @@ def IsFirmwareVersion(version):
     )
 
 
-def ReadFirmwareVersion(data, suffix=''):
+def ReadFirmwareVersions(data, suffix=''):
     strings = (
         match[0].decode('ascii') for match in re.finditer(rb'[ -~]{13,}', data)
     )
     versions = (
         text.removesuffix(suffix) for text in strings if text.endswith(suffix)
     )
-    return next(version for version in versions if IsFirmwareVersion(version))
+    return (version for version in versions if IsFirmwareVersion(version))
 
 
 def FirmwareModel(prefix):
@@ -40,12 +40,12 @@ def FirmwareModel(prefix):
 
 def ReadSupportedFirmware(input_zip):
     names = input_zip.namelist()
-    first_ta = next(
-        name
+    default = next(
+        version
         for name in names
         if name.rpartition('/')[0] == 'VENDOR/tee' and not name.endswith('/')
+        for version in ReadFirmwareVersions(input_zip.read(name), '0Y0')
     )
-    default = ReadFirmwareVersion(input_zip.read(first_ta), '0Y0')
 
     alternates = set()
     for name in names:
@@ -131,7 +131,7 @@ def AppendInstallEnd(info, input_zip):
     append('if getprop("ro.boot.custom_bootloader") != "1" then')
     for path in modems:
         data = input_zip.read(path)
-        version = ReadFirmwareVersion(data)
+        version = next(ReadFirmwareVersions(data))
         prefix, revision = version[:-8], version[-5]
         check = (
             '/system/bin/strings /dev/block/by-name/radio | '
